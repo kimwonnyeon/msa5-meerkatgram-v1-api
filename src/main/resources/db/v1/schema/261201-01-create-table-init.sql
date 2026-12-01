@@ -49,3 +49,20 @@ CREATE TABLE comments
         FOREIGN KEY (user_id) REFERENCES users(id),
     INDEX  idx_comments_post_id_created_at_id(post_id,created_at,id)
 );
+
+CREATE TABLE likes
+(
+    `id`            BIGINT PRIMARY KEY AUTO_INCREMENT,
+    `post_id`       BIGINT NOT NULL,
+    `user_id`       BIGINT NOT NULL,
+    `is_liked`      BOOLEAN NOT NULL DEFAULT TRUE,
+    `created_at`    DATETIME  NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at`    DATETIME  NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `deleted_at`    DATETIME,
+
+    CONSTRAINT `fk_likes_post`
+        FOREIGN KEY (post_id) REFERENCES posts(id),
+    CONSTRAINT `fk_likes_user`
+        FOREIGN KEY (user_id) REFERENCES users(id),
+    UNIQUE INDEX  uk_likes_post_id_user_id(post_id,user_id)
+)
