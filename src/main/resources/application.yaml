@@ -21,8 +21,11 @@ spring:
     username: ${DB_USER}
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    # hibernate의 속성 중 하나 커넥션 풀 라이브러리
     hikari:
+      #커넥션 풀 최대 10개
       maximum-pool-size: 10
+      #ms단위 최대 30초 연결
       connection-timeout: 30000
 
   # 스키마(db/schema)와 샘플 데이터(db/dummy)는 직접 실행 (SQL 자동 실행 사용 안 함)
