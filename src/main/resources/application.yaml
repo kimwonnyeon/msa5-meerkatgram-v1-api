@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: msa-meerkatgram-v1-api
+    name: msa5-meerkatgram-v1-api
     version: v1
   web:
     error:
