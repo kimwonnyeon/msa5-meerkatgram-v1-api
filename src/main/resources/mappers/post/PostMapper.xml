@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper 
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.meerkatgram.v1.domain.post.mapper.PostMapper">
+    <resultMap id="PostResultMap" type="com.meerkatgram.v1.domain.post.entity.Post" autoMapping="true">
+        <id column="id" property="id"/>
+        <!-- <result column="user_id" property="userId"/> -->
+        <!-- <result column="content" property="content"/> -->
+        <!-- <result column="image" property="image"/> -->
+        <!-- <result column="created_at" property="createdAt"/> -->
+        <!-- <result column="updated_at" property="updatedAt"/> -->
+        <!-- <result column="deleted_at" property="deletedAt"/> -->
+    </resultMap>
+
+    <select id="pagination" resultMap="PostResultMap">
+        SELECT
+            id
+            ,image
+        FROM posts
+        WHERE
+            deleted_at IS NULL
+        ORDER BY created_at DESC, id DESC
+        LIMIT #{offset},#{limit}
+    </select>
+</mapper>
