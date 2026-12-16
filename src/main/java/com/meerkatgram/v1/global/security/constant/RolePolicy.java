@@ -13,5 +13,5 @@ public enum RolePolicy {
     SUPER("SUPER")
     ;
 
-    private final  String role;
+    private final String role;
 }
