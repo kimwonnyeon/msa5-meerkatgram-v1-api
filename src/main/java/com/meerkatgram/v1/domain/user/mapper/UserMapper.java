@@ -10,6 +10,10 @@ import java.util.Optional;
 public interface UserMapper {
     Optional<User> findByEmail(@Param("email") String email);
 
-    //update문,alter문은 영향받은 행의 개수를 반환
+    Optional<User> findById(@Param("id") long id);
+
+    //update문,delete문,alter문은 영향받은 행의 개수를 반환
     int updateRefreshToken( @Param("id") long id , @Param("refreshToken") String refreshToken);
+
+    int rotateRefreshToken(@Param("id") long id,@Param("oldRefreshToken") String oldRefreshToken, @Param("newRefreshToken") String newRefreshToken);
 }
